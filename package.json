@@ -1,0 +1,153 @@
+{
+  "name": "workflow-box",
+  "displayName": "Workflow Box",
+  "description": "Personal workflow toolbox for prompts, plans, translation, and services inside VS Code.",
+  "version": "0.0.1",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./dist/extension/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./tsconfig.json",
+    "watch": "tsc -watch -p ./tsconfig.json",
+    "build:webview": "vite build",
+    "dev:webview": "vite",
+    "package": "npm run compile && npm run build:webview",
+    "vscode:prepublish": "npm run package"
+  },
+  "activationEvents": [
+    "onView:workflowBox.sidebarView",
+    "onCommand:workflowBox.open"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "workflowBox.open",
+        "title": "Workflow Box: Open"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "workflowBox",
+          "title": "Workflow Box",
+          "icon": "resources/workflowbox.svg"
+        }
+      ]
+    },
+    "views": {
+      "workflowBox": [
+        {
+          "id": "workflowBox.sidebarView",
+          "name": "Workflow Box",
+          "type": "webview"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Workflow Box",
+      "properties": {
+        "workflowBox.niutrans.appId": {
+          "type": "string",
+          "default": "",
+          "description": "小牛翻译 AppId"
+        },
+        "workflowBox.niutrans.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "小牛翻译 ApiKey"
+        },
+        "workflowBox.niutrans.defaultFrom": {
+          "type": "string",
+          "default": "zh",
+          "description": "默认源语言（小牛翻译参数）"
+        },
+        "workflowBox.niutrans.defaultTo": {
+          "type": "string",
+          "default": "en",
+          "description": "默认目标语言（小牛翻译参数）"
+        },
+        "workflowBox.spark.appId": {
+          "type": "string",
+          "default": "",
+          "description": "讯飞星火 AppId"
+        },
+        "workflowBox.spark.mode": {
+          "type": "string",
+          "default": "websocket",
+          "enum": [
+            "websocket",
+            "http"
+          ],
+          "enumDescriptions": [
+            "WebSocket（Web文档）",
+            "HTTP（APIPassword）"
+          ],
+          "description": "星火调用方式"
+        },
+        "workflowBox.spark.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "讯飞星火 ApiKey"
+        },
+        "workflowBox.spark.apiSecret": {
+          "type": "string",
+          "default": "",
+          "description": "讯飞星火 ApiSecret"
+        },
+        "workflowBox.spark.assistantId": {
+          "type": "string",
+          "default": "",
+          "description": "星火助手 AssistantId"
+        },
+        "workflowBox.spark.domain": {
+          "type": "string",
+          "default": "generalv3.5",
+          "description": "星火模型领域（generalv3.5 / generalv3 / lite 等）"
+        },
+        "workflowBox.spark.temperature": {
+          "type": "number",
+          "default": 0.5,
+          "description": "星火 temperature"
+        },
+        "workflowBox.spark.topK": {
+          "type": "number",
+          "default": 4,
+          "description": "星火 top_k"
+        },
+        "workflowBox.spark.maxTokens": {
+          "type": "number",
+          "default": 2048,
+          "description": "星火 max_tokens"
+        }
+      }
+    }
+  },
+  "keywords": [
+    "vscode",
+    "workflow",
+    "prompts",
+    "translation"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@types/vscode": "^1.107.0",
+    "@types/ws": "^8.18.1",
+    "@vitejs/plugin-react": "^5.1.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  },
+  "dependencies": {
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "ws": "^8.18.3"
+  }
+}
